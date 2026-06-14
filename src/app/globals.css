@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* base */
+  --paper: #fbfaf7;
+  --surface: #ffffff;
+  --surface-sunken: #f4f1ea;
+  --ink: #2b2622;
+  --ink-muted: #7d756c;
+  --hairline: #ece7dd;
+
+  /* accent */
+  --accent: #e8623d;
+  --accent-hover: #d4502d;
+  --accent-tint: #fcefe9;
+
+  /* semantic */
+  --produce: #4f9d5d;
+  --produce-tint: #eaf4ec;
+  --seasoning: #c8861f;
+  --seasoning-tint: #f7efde;
+  --price: #b4541f;
+  --price-bg: #fbeee6;
+  --check-done: #9aa39a;
+
+  /* mapped for layout.tsx / tailwind */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --muted: var(--ink-muted);
+  --card: var(--surface);
+  --border: var(--hairline);
+  --accent-foreground: #ffffff;
+
+  /* layout — single source of truth for responsive widths.
+     Mobile keeps the original phone widths so handsets are pixel-identical;
+     the desktop breakpoint below widens them. See doc/design-spec.md §0. */
+  --content-max: 720px; /* centered message/content column (no-op on phones) */
+  --ingredients-max: 340px; /* ingredients/text card bubble width cap */
+  --plan-max: 360px; /* by-store "money screen" bubble width cap */
+}
+
+/* Desktop / wide screens — let the chat breathe without touching mobile. */
+@media (min-width: 768px) {
+  :root {
+    --ingredients-max: 420px;
+    --plan-max: 680px;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-produce: var(--produce);
+  --color-seasoning: var(--seasoning);
+  --color-price: var(--price);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #0b0b0f;
+    --surface: #17161c;
+    --surface-sunken: #1f1d25;
+    --ink: #f2ede6;
+    --ink-muted: #a39a8e;
+    --hairline: #2a2730;
+    --accent: #ff7a52;
+    --accent-hover: #ff6a3d;
+    --accent-tint: rgba(255, 122, 82, 0.14);
+    --produce: #6fc47e;
+    --produce-tint: rgba(111, 196, 126, 0.14);
+    --seasoning: #e0a945;
+    --seasoning-tint: rgba(224, 169, 69, 0.14);
+    --price: #ff9d6b;
+    --price-bg: rgba(255, 122, 82, 0.12);
+    --accent-foreground: #1a0e08;
   }
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  height: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+    "Noto Sans JP", system-ui, sans-serif;
+  font-feature-settings: "tnum";
+}
+
+/* number columns align cleanly */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
